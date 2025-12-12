@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Games collection - allow all access for now (using Telegram user IDs for validation in app)
+    // In production, you might want to add additional validation
+    match /games/{gameCode} {
+      allow read, write: if true;
+    }
+  }
+}
+
